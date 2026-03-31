@@ -1,0 +1,46 @@
+# Environment variables
+.env
+.env.local
+Admin_credentials.csv
+*.csv
+*.pem
+
+# Java / Maven
+btg-fondos-backend/target/
+*.class
+*.jar
+*.war
+*.log
+.mvn/
+mvnw
+mvnw.cmd
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Angular / Node
+btg-fondos-frontend/node_modules/
+btg-fondos-frontend/dist/
+btg-fondos-frontend/.angular/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Temp files
+*.tmp
+*.swp
+.tmp-*
+*.tar.gz
+*.zip
+.tools/

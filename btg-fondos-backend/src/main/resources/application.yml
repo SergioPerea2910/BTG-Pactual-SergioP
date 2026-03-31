@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: btg-fondos-backend
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/btg-fondos}
+      auto-index-creation: true
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  ses:
+    email-enabled: ${AWS_SES_EMAIL_ENABLED:false}
+  sns:
+    email-topic-arn: ${AWS_SNS_EMAIL_TOPIC_ARN:}
+    sms-enabled: ${AWS_SNS_SMS_ENABLED:false}
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost:80,http://localhost}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:btg-fondos-local-development-secret-key-2026}
+      expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  notifications:
+    email:
+      from: ${NOTIFICATION_EMAIL_FROM:no-reply@btg-pactual.local}
+    fallback-enabled: ${NOTIFICATION_FALLBACK_ENABLED:true}
+  seed:
+    admin:
+      email: ${BTG_ADMIN_EMAIL:}
+      password: ${BTG_ADMIN_PASSWORD:}
+      name: ${BTG_ADMIN_NAME:Administrador BTG}
+      phone-number: ${BTG_ADMIN_PHONE:+570000000000}
+
+logging:
+  level:
+    com.btg.pactual.fondos: INFO
